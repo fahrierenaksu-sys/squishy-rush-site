@@ -4,170 +4,116 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Squishy Rush: Cat ASMR Game</title>
-<meta name="description" content="Poke the jelly bear, then get the whole game. Squishy Rush is free on iPhone and iPad.">
-<meta name="theme-color" content="#4a16b8">
-<meta property="og:title" content="Go on, poke the bear.">
+<meta name="description" content="Hop, sink and crack everything. Squishy Rush is free on iPhone and iPad.">
+<meta name="theme-color" content="#2a0f8f">
+<meta property="og:title" content="Now it’s your turn">
 <meta property="og:description" content="Squishy Rush is free on iPhone and iPad.">
-<link rel="preload" as="image" href="bear.webp" fetchpriority="high">
 <style>
-:root{--violet:#4a16b8;--deep:#33097f;--key-top:#ffe27a;--key-front:#ffc71f;--ink:#33097f}
+:root{--night:#2a0f8f;--top:#ffe27a;--side:#ffb81c;--ink:#33097f;--depth:16px}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;overflow-x:hidden}
-body{background:var(--violet);color:#fff;font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif;-webkit-text-size-adjust:100%}
-main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
-.logo{display:block;width:132px;height:auto;margin:14px auto 0}
-h1{font-size:min(11.4vw,64px,8.2vh);line-height:1.02;font-weight:900;letter-spacing:-.02em;text-align:center;margin:12px 12px 0;min-height:2.04em;display:grid;place-content:center;white-space:pre-line}
-.stage{position:relative;flex:1 1 auto;min-height:230px;z-index:2}
-.bear{position:absolute;inset:-40px 0 -34px;width:100%;height:calc(100% + 74px);border:0;padding:0;background:none;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;outline-offset:-12px}
-.bear canvas,.bear img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.bear img{object-fit:contain;object-position:50% 100%;padding:40px 0 0}
-.bear.gl img{display:none}
-.key{position:relative;color:var(--ink);text-align:center;will-change:transform}
-.key svg{display:block;width:100%;height:64px;margin-bottom:-1px}
-#shade{position:absolute;left:50%;top:9px;width:176px;height:26px;margin-left:-88px;border-radius:50%;background:radial-gradient(closest-side,rgba(176,84,0,.55),rgba(176,84,0,0))}
-.front{background:var(--key-front);padding:12px 20px calc(8px + env(safe-area-inset-bottom));margin-bottom:-24px;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
-.front p{font-size:19px;line-height:1.25;font-weight:800}
-.get{display:inline-block;margin-top:12px;border-radius:12px}
-.get img{display:block;height:62px;width:auto}
-.get:active{transform:scale(.97)}
-.front small{display:block;margin-top:8px;font-size:13px;font-weight:600}
-nav{margin-top:2px;font-size:13px}
-nav a{color:inherit;display:inline-block;padding:8px 9px}
-:focus-visible{outline:3px solid #fff}
-.front :focus-visible{outline-color:var(--ink);outline-offset:3px}
-@media (max-height:640px) and (max-width:600px){.logo{width:96px;margin-top:10px}h1{font-size:min(10.6vw,7.2vh);margin-top:8px}.stage{min-height:165px}.key svg{height:46px}#shade{top:0}.front{padding-top:8px}.front p{font-size:18px}.get{margin-top:8px}.get img{height:56px}.front small{margin-top:6px}nav{margin-top:0}}
+html,body{height:100%}
+body{background:var(--night);color:#fff;font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{position:relative;height:100vh;height:100svh;min-height:420px;max-width:480px;margin:0 auto;overflow:hidden}
+
+/* The ad keeps playing: same film, same place on the screen, logo included. */
+.scene,.scene img,.scene video{position:absolute;inset:0;width:100%;height:100%}
+.scene img,.scene video{object-fit:cover;object-position:50% 0}
+.scene video{opacity:0}
+.scene.live video{opacity:1}
+
+.sound{position:absolute;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));min-height:44px;padding:0 15px 0 12px;display:flex;align-items:center;gap:7px;border:0;border-radius:22px;background:rgba(42,15,143,.82);color:#fff;font-family:inherit;font-size:15px;font-weight:700;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sound svg{width:20px;height:20px}
+.sound .on{display:none}
+.sound[aria-pressed=true] .on{display:inline}
+.sound[aria-pressed=true] .off{display:none}
+
+/* One giant key. The whole key is the download button and it sinks like the keys in the game. */
+.dock{position:absolute;left:0;right:0;bottom:0;padding:0 12px calc(4px + env(safe-area-inset-bottom))}
+.dock::before{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(rgba(42,15,143,0),rgba(42,15,143,.92) 78%)}
+.key{position:relative;display:block;padding:0 9px var(--depth);border-radius:36px 36px 30px 30px;background:var(--side);color:var(--ink);text-align:center;text-decoration:none;box-shadow:0 0 0 4px rgba(42,15,143,.55);-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+.face{display:block;padding:14px 8px 15px;border-radius:30px 30px 36px 36px;background:var(--top)}
+.key:active{padding-bottom:4px;margin-top:calc(var(--depth) - 4px)}
+.say{display:block;font-size:min(8vw,34px);line-height:1.08;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
+.face img{display:block;width:min(66vw,258px);height:auto;margin:11px auto 10px}
+.free{display:block;text-wrap:balance;font-size:14px;line-height:1.3;font-weight:700}
+nav{position:relative;display:flex;justify-content:center;margin-top:2px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:#fff;font-size:13px;font-weight:600}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+@media (max-height:600px){
+  :root{--depth:12px}
+  .face{padding:10px 12px 11px}
+  .say{font-size:min(7vw,27px)}
+  .face img{width:min(54vw,206px);margin:8px auto 7px}
+  .free{font-size:13px}
+}
 </style>
 </head>
 <body>
 <main>
-<img class="logo" src="logo.webp" width="480" height="223" alt="Squishy Rush">
-<h1 id="line">Go on,
-poke the bear.</h1>
-<div class="stage"><button class="bear" id="bear" type="button" aria-label="Poke the jelly bear"><img src="bear.webp" alt=""><canvas id="c"></canvas></button></div>
-<div class="key" id="key">
-<svg viewBox="0 0 390 64" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffc71f" d="M0 40h390v24H0z"/><path id="top" fill="#ffe27a" d="M44 0h302c10 0 17 4 21 12l23 40v0c0 3-6 6-14 6H14C6 58 0 55 0 52L23 12C27 4 34 0 44 0z"/></svg><i id="shade"></i>
-<div class="front">
-<p>There’s a whole game of this.</p>
-<a class="get" href="https://apps.apple.com/app/apple-store/id6850349695?pt=129673047&amp;ct=ig_neon_reel_dec26&amp;mt=8"><img src="badge.svg" width="186" height="62" alt="Download on the App Store"></a>
-<small>Free on iPhone and iPad, with in-app purchases</small>
-<nav><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../support/">Support</a></nav>
+<div class="scene" id="scene">
+<img id="still" src="a.webp" width="720" height="1280" alt="" fetchpriority="high">
+<video id="film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
 </div>
+<button class="sound" id="sound" type="button" aria-pressed="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+<span id="soundText">Tap for sound</span>
+</button>
+<div class="dock">
+<a class="key" id="get" href="https://apps.apple.com/app/apple-store/id6850349695?pt=129673047&amp;ct=ig_neon_reel_dec26&amp;mt=8">
+<span class="face">
+<span class="say" id="say" role="heading" aria-level="1">Now it’s your turn</span>
+<img src="badge.svg" width="240" height="80" alt="Download on the App Store">
+<span class="free" id="free">Free on iPhone and iPad, with in-app purchases</span>
+</span>
+</a>
+<nav><a href="../privacy/" id="privacy">Privacy</a><a href="../terms/" id="terms">Terms</a><a href="../support/" id="support">Support</a></nav>
 </div>
 </main>
 <script>
 (function(){
 "use strict";
-var btn=document.getElementById("bear"),cv=document.getElementById("c"),line=document.getElementById("line"),key=document.getElementById("key"),shade=document.getElementById("shade");
-var calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-var LINES=["Go on,\npoke the bear.","See? He likes it.","One more.","Okay, last one.","That’s what\nthey all say."];
-var pokes=0,down=false,happyUntil=0;
-// Springs: dent under the finger, squash of the whole body, sideways sway, height of the drop.
-var dent={x:0,v:0,to:0},squash={x:0,v:0,to:0},sway={x:0,v:0,to:0},drop={x:calm?0:1.15,v:0};
-var at=[.5,.6];
-function step(s,k,c,dt){s.v+=((s.to-s.x)*k-s.v*c)*dt;s.x+=s.v*dt}
+var $=function(id){return document.getElementById(id)},q=new URLSearchParams(location.search);
+var scene=$("scene"),film=$("film"),sound=$("sound"),get=$("get");
 
-// The game's own jelly presses. One at a time, never twice the same in a row.
-var ac,bufs=[],raw=[],last=-1,playing;
-for(var i=1;i<7;i++)(function(i){fetch("s"+i+".m4a").then(function(r){return r.ok?r.arrayBuffer():null}).then(function(b){if(b)raw.push(b)}).catch(function(){})})(i);
-function sound(){
-  try{
-    if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)()}
-    if(ac.state!=="running")ac.resume();
-    raw.splice(0).forEach(function(b){ac.decodeAudioData(b,function(d){bufs.push(d);if(bufs.length===1&&pokes===1)play()},function(){})});
-    play();
-  }catch(e){}
-}
+// Visitors with a Turkish phone read Turkish, everyone else English. ?lang=tr forces it for a check.
+var WORDS={
+  en:{on:"Tap for sound",off:"Mute"},
+  tr:{on:"Sesi aç",off:"Sesi kapat",say:"Şimdi sıra sende",free:"Ücretsiz, uygulama içi satın alma var",privacy:"Gizlilik",terms:"Koşullar",support:"Destek"}
+};
+var lang=/^tr/i.test(q.get("lang")||navigator.language||"")?"tr":"en",T=WORDS[lang];
+document.documentElement.lang=lang;
+["say","free","privacy","terms","support"].forEach(function(id){if(T[id])$(id).textContent=T[id]});
+$("soundText").textContent=T.on;
+
+// ?v= picks the film of the ad that was tapped: a = headphones, b = ice and cola, c = the hand-drawn cat.
+var v=/^[bc]$/.test(q.get("v"))?q.get("v"):"a";
+if(v!=="a")$("still").src=v+".webp";
+
+// ?k= gives every ad group its own App Store campaign name. Without it the running ad keeps its old one.
+var k=(q.get("k")||"").toLowerCase();
+if(/^[a-z0-9_]{1,24}$/.test(k))get.href=get.href.replace(/ct=[^&]*/,"ct=ig_"+k+"_"+v);
+
+film.muted=true;
+film.addEventListener("playing",function(){scene.classList.add("live")});
 function play(){
-  if(!bufs.length)return;
-  var n;do{n=Math.floor(Math.random()*bufs.length)}while(n===last&&bufs.length>1);last=n;
-  if(playing)try{playing.stop()}catch(e){}
-  playing=ac.createBufferSource();playing.buffer=bufs[n];playing.connect(ac.destination);playing.start();
+  if(!film.getAttribute("src"))film.src=v+".mp4";
+  var p=film.play();if(p)p.catch(function(){}); // Low Power Mode refuses: the still stays until a tap.
 }
-
-function press(){
-  down=true;pokes++;dent.to=1;squash.to=.62;sway.v+=(.5-at[0])*3.2;happyUntil=Infinity;sound();wake();
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  play();
+  scene.addEventListener("pointerup",function(){if(film.paused)play()});
 }
-function release(){
-  if(!down)return;down=false;dent.to=0;squash.to=0;happyUntil=performance.now()+650;
-  line.textContent=LINES[Math.min(pokes,LINES.length-1)];wake();
-}
-
-var gl=cv.getContext("webgl",{alpha:true,premultipliedAlpha:true,antialias:true}),U={},tex=[],ready=0,box={},running=false,prev=0,N=0;
-function place(e){
-  var r=btn.getBoundingClientRect(),x=(e.clientX-r.left-box.x)/box.w,y=1-(e.clientY-r.top-box.y)/box.h;
-  at=[Math.max(.12,Math.min(.88,x)),Math.max(.08,Math.min(.92,y))];
-}
-function inside(e){
-  var r=btn.getBoundingClientRect(),x=(e.clientX-r.left-box.x)/box.w,y=(e.clientY-r.top-box.y)/box.h;
-  return x>0&&x<1&&y>-.03&&y<1.03;
-}
-btn.addEventListener("pointerdown",function(e){if(!inside(e))return;place(e);try{btn.setPointerCapture(e.pointerId)}catch(x){}press()});
-btn.addEventListener("pointermove",function(e){if(down){place(e);wake()}});
-["pointerup","pointercancel","lostpointercapture"].forEach(function(n){btn.addEventListener(n,release)});
-btn.addEventListener("contextmenu",function(e){e.preventDefault()});
-btn.addEventListener("keydown",function(e){if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();at=[.5,.62];press()}});
-btn.addEventListener("keyup",function(e){if(e.key===" "||e.key==="Enter")release()});
-
-function layout(){
-  var w=btn.clientWidth,h=btn.clientHeight,d=Math.min(devicePixelRatio||1,3);
-  var bh=Math.min(h-46,w*.94*690/600,620),bw=bh*600/690;
-  box={x:(w-bw)/2,y:h-bh-4,w:bw,h:bh,cw:w,ch:h};
-  if(gl){cv.width=Math.round(w*d);cv.height=Math.round(h*d);gl.viewport(0,0,cv.width,cv.height)}
-  wake();
-}
-var VS="attribute vec2 p;uniform vec4 b;uniform vec2 a;uniform float d,q,s,z;varying vec2 t;varying vec2 r;"+
-"void main(){t=vec2(p.x,1.-p.y);vec2 A=vec2(600./690.,1.),P=p*A,F=a*A,D=P-F;float L=length(D);"+
-"float g=exp(-L*L/.040);P-=D*g*.42*d;P.y-=g*.035*d;"+
-"float up=P.y;P.x+=s*up*up*.16;float c=.5*A.x;P.x=c+(P.x-c)*(1.+q*.17*(1.15-.5*up));P.y*=1.-q*.19;P.y+=z;"+
-"r=D/.145;P/=A;gl_Position=vec4(b.x+P.x*b.z,b.y+P.y*b.w,0.,1.);}";
-// The dent is shaded like a hollow: dark on the side of the light, bright on the far lip.
-var FS="precision highp float;varying vec2 t;varying vec2 r;uniform sampler2D i,h;uniform float m,d;"+
-"void main(){vec4 c=mix(texture2D(i,t),texture2D(h,t),m);float l=length(r),e=l*exp(1.-l*l)*.8;"+
-"float k=dot(r/max(l,.001),normalize(vec2(.45,-.9)))*e*max(d,0.);float o=exp(-l*l*1.6)*max(d,0.);"+
-"c.rgb*=mix(vec3(1.),vec3(.97,.66,.74),o);c.rgb*=vec3(1.)+min(k,0.)*vec3(.10,.42,.30);c.rgb+=c.a*max(k,0.)*vec3(.26,.27,.24);gl_FragColor=c;}";
-function shader(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o}
-function setup(){
-  var pr=gl.createProgram();gl.attachShader(pr,shader(gl.VERTEX_SHADER,VS));gl.attachShader(pr,shader(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
-  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error("link");gl.useProgram(pr);
-  "b a d q s z i h m".split(" ").forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
-  var G=48,v=[],x,y;
-  for(y=0;y<G;y++)for(x=0;x<G;x++){var a=x/G,b=y/G,c=(x+1)/G,d=(y+1)/G;v.push(a,b,c,b,a,d,a,d,c,b,c,d)}
-  N=v.length/2;gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);
-  var p=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
-  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.uniform1i(U.i,0);gl.uniform1i(U.h,1);
-  ["bear.webp","bear_happy.webp"].forEach(function(src,n){
-    var im=new Image();im.onload=function(){
-      gl.activeTexture(gl.TEXTURE0+n);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
-      [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(function(q){gl.texParameteri(gl.TEXTURE_2D,q[0],q[1])});
-      if(++ready===2){btn.classList.add("gl");prev=0;wake()}
-    };im.src=src});
-}
-function wake(){if(!running){running=true;prev=0;requestAnimationFrame(frame)}}
-function frame(now){
-  var dt=prev?Math.min((now-prev)/1000,.034):.016;prev=now;
-  if(ready===2||!gl){
-    for(var n=0;n<4;n++){var h=dt/4;
-      step(dent,down?620:300,down?34:11,h);step(squash,down?420:210,down?24:7.5,h);step(sway,150,6,h);
-      if(drop.x>0||drop.v>0){drop.v-=7.5*h;drop.x+=drop.v*h;if(drop.x<=0){squash.v+=Math.min(9,-drop.v*2.1);drop.x=0;drop.v=0}}
-    }
-  }
-  var press=Math.max(-.25,squash.x);
-  key.style.transform="translateY("+(Math.max(0,press)*12).toFixed(2)+"px)";
-  var sink=Math.max(0,press)*12,far=Math.max(0,1-drop.x*1.1);
-  shade.style.transform="scale("+(far*(1+press*.16)).toFixed(3)+")";
-  if(gl&&ready===2){
-    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform4f(U.b,box.x/box.cw*2-1,1-(box.y+box.h+sink)/box.ch*2,box.w/box.cw*2,box.h/box.ch*2);
-    gl.uniform2f(U.a,at[0],at[1]);gl.uniform1f(U.d,dent.x);gl.uniform1f(U.q,squash.x);gl.uniform1f(U.s,sway.x);gl.uniform1f(U.z,drop.x);
-    gl.uniform1f(U.m,now<happyUntil?1:0);gl.drawArrays(gl.TRIANGLES,0,N);
-  }else if(!gl){btn.firstChild.style.transformOrigin="50% 100%";btn.firstChild.style.transform="scale("+(1+squash.x*.13)+","+(1-squash.x*.17)+")"}
-  var busy=down||now<happyUntil||drop.x>0||[dent,squash,sway].some(function(s){return Math.abs(s.x-s.to)>.002||Math.abs(s.v)>.01});
-  if(busy||(gl&&ready<2))requestAnimationFrame(frame);else running=false;
-}
-if(gl)try{setup()}catch(e){console.warn(e);gl=null}
-if(!gl)drop.x=0;
-new ResizeObserver(layout).observe(btn);layout();
+sound.addEventListener("click",function(){
+  film.muted=!film.muted;
+  sound.setAttribute("aria-pressed",String(!film.muted));
+  $("soundText").textContent=film.muted?T.on:T.off;
+  if(!film.muted&&film.readyState)film.currentTime=0; // from the first crack
+  play();
+});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden)film.pause();else if(scene.classList.contains("live"))play();
+});
 })();
 </script>
 </body>
